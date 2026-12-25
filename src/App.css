@@ -1,5 +1,5 @@
 * {
-  background-color: black;
+  background-color: var(--background);
 }
 
 .App {
@@ -16,28 +16,4 @@ a {
 a:hover {
   transition: all 0.5s ease;
   filter: brightness(70%);
-}
-
-/*swiper */
-.swiper-pagination {
-  opacity: 0.5;
-  position: absolute;
-  --swiper-pagination-top: 95%;
-}
-
-span.swiper-pagination-bullet.swiper-pagination-bullet-active {
-  background-color: #00ff66;
-  opacity: 1;
-}
-
-/* target all bullets */
-span.swiper-pagination-bullet {
-  background-color: red;
-  opacity: 1;
-}
-
-@media screen and (max-width: 768px) {
-  .swiper-pagination {
-    --swiper-pagination-top: 93%;
-  }
 }

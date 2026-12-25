@@ -1,94 +1,49 @@
-import { useCallback, useEffect, useReducer } from "react";
+import { useMemo, useReducer, type Dispatch } from "react";
 import { DIFFICULTIES, type Difficulty } from "../game/difficulties";
-import {
-  createGame,
-  moveDown,
-  moveSideways,
-  rotate,
-  selectDifficulty,
-  type GameState,
-} from "../game/engine";
-import { randomPiece, type PieceType } from "../game/pieces";
+import { createGame } from "../game/engine";
+import { randomPiece } from "../game/pieces";
+import { gameReducer, type GameAction } from "../game/reducer";
+import useInterval from "./useInterval";
+import useKeyBindings, { type KeyBindings } from "./useKeyBindings";
 
-type Action =
-  | {
-      type: "select";
-      difficulty: Difficulty;
-      first: PieceType;
-      next: PieceType;
-    }
-  | { type: "down"; following: PieceType }
-  | { type: "left" }
-  | { type: "right" }
-  | { type: "rotate" }
-  | { type: "restart" };
-
-const reducer = (state: GameState, action: Action): GameState => {
-  switch (action.type) {
-    case "select":
-      return selectDifficulty(
-        state,
-        action.difficulty,
-        action.first,
-        action.next,
-      );
-    case "down":
-      return moveDown(state, action.following);
-    case "left":
-      return moveSideways(state, -1);
-    case "right":
-      return moveSideways(state, 1);
-    case "rotate":
-      return rotate(state);
-    case "restart":
-      return createGame();
-  }
-};
-
-const useTetris = () => {
-  const [state, dispatch] = useReducer(reducer, undefined, createGame);
-  const { status, difficulty } = state;
-
-  const select = useCallback((selected: Difficulty) => {
+const createActions = (dispatch: Dispatch<GameAction>) => ({
+  select: (difficulty: Difficulty) =>
     dispatch({
       type: "select",
-      difficulty: selected,
+      difficulty,
       first: randomPiece(),
       next: randomPiece(),
-    });
-  }, []);
-  const down = useCallback(
-    () => dispatch({ type: "down", following: randomPiece() }),
-    [],
+    }),
+  moveDown: () => dispatch({ type: "down", following: randomPiece() }),
+  moveLeft: () => dispatch({ type: "left" }),
+  moveRight: () => dispatch({ type: "right" }),
+  rotate: () => dispatch({ type: "rotate" }),
+  restart: () => dispatch({ type: "restart" }),
+});
+
+export type GameActions = ReturnType<typeof createActions>;
+
+const createKeyBindings = (actions: GameActions): KeyBindings => ({
+  a: actions.moveLeft,
+  d: actions.moveRight,
+  w: actions.rotate,
+  s: actions.moveDown,
+  r: actions.restart,
+});
+
+const useTetris = () => {
+  const [state, dispatch] = useReducer(gameReducer, undefined, createGame);
+  const actions = useMemo(() => createActions(dispatch), []);
+  const keyBindings = useMemo(() => createKeyBindings(actions), [actions]);
+  const isPlaying = state.status === "playing";
+
+  useInterval(
+    actions.moveDown,
+    isPlaying ? DIFFICULTIES[state.difficulty].interval : null,
   );
-  const left = useCallback(() => dispatch({ type: "left" }), []);
-  const right = useCallback(() => dispatch({ type: "right" }), []);
-  const turn = useCallback(() => dispatch({ type: "rotate" }), []);
-  const restart = useCallback(() => dispatch({ type: "restart" }), []);
+  useKeyBindings(keyBindings);
 
-  useEffect(() => {
-    if (status !== "playing") return;
-    const timer = setInterval(down, DIFFICULTIES[difficulty].interval);
-    return () => clearInterval(timer);
-  }, [status, difficulty, down]);
-
-  useEffect(() => {
-    const actions: Record<string, () => void> = {
-      a: left,
-      d: right,
-      w: turn,
-      s: down,
-      r: restart,
-    };
-    const handleKeyUp = (event: KeyboardEvent) => {
-      if (event.ctrlKey || event.metaKey || event.altKey) return;
-      actions[event.key.toLowerCase()]?.();
-    };
-    document.addEventListener("keyup", handleKeyUp);
-    return () => document.removeEventListener("keyup", handleKeyUp);
-  }, [left, right, turn, down, restart]);
-
-  return { state, select, down, left, right, turn, restart };
+  return { state, actions };
 };
 
 export default useTetris;

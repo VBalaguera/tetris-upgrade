@@ -1,12 +1,10 @@
-/*tetris game style here: */
-
 .game {
   display: flex;
   flex-direction: column;
   width: 100vw;
   height: 100vh;
-  background-color: black;
-  color: #00ff66;
+  background-color: var(--background);
+  color: var(--accent);
 }
 
 .game h1 {
@@ -15,8 +13,8 @@
 }
 
 .score {
-  background-color: #00ff66;
-  color: black;
+  background-color: var(--accent);
+  color: var(--background);
 }
 
 .container {
@@ -37,17 +35,13 @@
   justify-content: center;
 }
 
-.game-score-difficulty {
-  height: 3rem;
-}
-
 .game_start button {
   height: 1.5rem;
   width: 7rem;
   margin: 5px 10px;
-  background-color: black;
-  color: #00ff66;
-  border: 1px solid #00ff66;
+  background-color: var(--background);
+  color: var(--accent);
+  border: 1px solid var(--accent);
   transition: all 0.5s ease-in-out;
 }
 
@@ -66,9 +60,9 @@
   font-weight: 500;
   margin: 5px 5px;
   font-size: 0.8rem;
-  background-color: black;
-  color: #00ff66;
-  border: 1px solid #00ff66;
+  background-color: var(--background);
+  color: var(--accent);
+  border: 1px solid var(--accent);
   transition: all 0.5s ease-in-out;
 }
 
@@ -76,8 +70,8 @@
 .mobile-controls button:hover {
   transition: all 0.5s ease-in-out;
   cursor: pointer;
-  background-color: #00ff66;
-  color: black;
+  background-color: var(--accent);
+  color: var(--background);
 }
 
 .mobile-controls-up-right {
@@ -88,25 +82,14 @@
   justify-content: center;
 }
 
-.container h1 {
-  text-align: right;
-  width: 100%;
-  font-family: "Raleway", sans-serif;
-  font-weight: 400;
-  font-style: italic;
-  font-size: calc(0.05vmin + 0.25vmax);
-  margin-bottom: 5%;
-}
-
 .grid {
   width: 240px;
   height: 480px;
   display: flex;
   flex-wrap: wrap;
-  background-color: var(--bg-main);
-  background-color: black;
+  background-color: var(--background);
   margin: 0 10px;
-  border: 1px solid #00ff66;
+  border: 1px solid var(--accent);
 }
 
 .grid div {
@@ -120,8 +103,8 @@
   height: 96px;
   display: flex;
   flex-wrap: wrap;
-  background-color: black;
-  border: 1px solid #00ff66;
+  background-color: var(--background);
+  border: 1px solid var(--accent);
 }
 
 .mini-grid div {
@@ -129,7 +112,6 @@
   width: 24px;
 }
 
-/*responsive*/
 @media screen and (max-width: 480px) {
   h3 {
     font-size: 0.6rem;
@@ -160,12 +142,4 @@
     width: 5rem;
     margin: 4px 10px;
     font-size: 0.8rem;
-  }
-
-  .mobile-controls {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-  }
-}
+  }}
