@@ -9,10 +9,6 @@
   color: #00ff66;
 }
 
-.bottom {
-  border-top: 1px solid #00ff66;
-}
-
 .game h1 {
   margin: 10px;
   font-size: calc(1vmin + 2vmax);
@@ -116,11 +112,6 @@
 .grid div {
   height: 24px;
   width: 24px;
-}
-
-.tetromino {
-  background-color: blue;
-  /*TEMPORARY*/
 }
 
 .mini-grid {

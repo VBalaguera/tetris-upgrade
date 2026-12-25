@@ -22,7 +22,7 @@ a:hover {
 .swiper-pagination {
   opacity: 0.5;
   position: absolute;
-  top: 95%;
+  --swiper-pagination-top: 95%;
 }
 
 span.swiper-pagination-bullet.swiper-pagination-bullet-active {
@@ -38,6 +38,6 @@ span.swiper-pagination-bullet {
 
 @media screen and (max-width: 768px) {
   .swiper-pagination {
-    top: 93%;
+    --swiper-pagination-top: 93%;
   }
 }

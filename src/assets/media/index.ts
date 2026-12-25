@@ -2,7 +2,7 @@ import firstBuild from "./tetris first build.png";
 import creator from "./tetris creator.jpg";
 import arcade from "./tetris arcade.jpg";
 import nesCover from "./tetris nes cover.jpg";
-import effectStudy from "./tetris effect study.PNG";
+import effectStudy from "./tetris effect study.png";
 import effect from "./tetris effect.jpg";
 import perfectTetris from "./perfect-tetris.gif";
 import I from "./I.svg";
@@ -24,3 +24,6 @@ export const images = {
 };
 
 export const tetrominoes = { I, J, L, O, S, T, Z };
+
+export type ImageName = keyof typeof images;
+export type TetrominoName = keyof typeof tetrominoes;
