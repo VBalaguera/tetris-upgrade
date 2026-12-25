@@ -4,6 +4,7 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import { Pagination, Keyboard } from "swiper";
 import "swiper/css";
 import "swiper/css/pagination";
+import { images, tetrominoes } from "../../assets/media";
 
 export default function Sections({ contents }) {
   const allSections = contents.map((content) => {
@@ -11,19 +12,18 @@ export default function Sections({ contents }) {
       <SwiperSlide>
         <div className="section">
           <div className="section-left">
-            <div
-              style={{ backgroundImage: content.img }}
-              className="section-left__caption"
-            >
-              {content.imgcaption}
-            </div>
-            <img className="section-left__img" src={content.img} alt="" />
+            <div className="section-left__caption">{content.imgcaption}</div>
+            <img
+              className="section-left__img"
+              src={images[content.img]}
+              alt=""
+            />
           </div>
           <div className="section-right">
             <div className="section-right__top">
               <h1 className="section-right__top__title">{content.title}</h1>
               <div className="section-right__top__tetromino">
-                <img src={content.tetromino} alt="tetromino" />
+                <img src={tetrominoes[content.tetromino]} alt="tetromino" />
               </div>
             </div>
             <div className="section-right__bottom">
@@ -53,19 +53,13 @@ export default function Sections({ contents }) {
         <SwiperSlide>
           <div className="section">
             <div className="section-left">
-              <div
-                style={{
-                  backgroundImage:
-                    "https://i.ibb.co/SrMbv04/perfect-tetris.gif",
-                }}
-                className="section-left__caption"
-              >
+              <div className="section-left__caption">
                 You know what's coming. How about you play some now? Scroll down
                 and see.
               </div>
               <img
                 className="section-left__img"
-                src="https://i.ibb.co/SrMbv04/perfect-tetris.gif"
+                src={images.perfectTetris}
                 alt=""
               />
             </div>
@@ -75,7 +69,7 @@ export default function Sections({ contents }) {
                   Sources and resources
                 </h1>
                 <div className="section-right__top__tetromino">
-                  <img src="https://svgur.com/i/dhb.svg" alt="tetromino" />
+                  <img src={tetrominoes.I} alt="tetromino" />
                 </div>
               </div>
               <div className="section-right__bottom">

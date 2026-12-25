@@ -12,13 +12,13 @@ The objective was to implement upon the original project as many useful function
 
 Tetrominoes:
 
-- O: https://svgur.com/s/dhL
-- Z: https://svgur.com/s/dgi
-- T: https://svgur.com/i/dha.svg
-- S: https://svgur.com/s/di8
-- L v1: https://svgur.com/s/di9
-- J: https://svgur.com/s/dgo
-- I: https://svgur.com/s/dhb
+- O: [o.svg](src/assets/media/o.svg)
+- Z: [Z.svg](src/assets/media/Z.svg)
+- T: [T.svg](src/assets/media/T.svg)
+- S: [S.svg](src/assets/media/S.svg)
+- L v1: [L_1.svg](src/assets/media/L_1.svg)
+- J: [J.svg](src/assets/media/J.svg)
+- I: [I.svg](src/assets/media/I.svg)
 
 All tetrominoes created with Adobe Illustrator. And their movements were inspired by the [1989 Game Boy version](https://www.youtube.com/watch?v=VNbo1AGqKrI&ab_channel=WorldofLongplays).
 
