@@ -1,15 +1,32 @@
-import React from "react";
 import "./Sections.css";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Pagination, Keyboard } from "swiper";
+import { Keyboard, Pagination } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/pagination";
-import { images, tetrominoes } from "../../assets/media";
+import {
+  images,
+  tetrominoes,
+  type ImageName,
+  type TetrominoName,
+} from "../../assets/media";
 
-export default function Sections({ contents }) {
+export type SectionContent = {
+  title: string;
+  subtitle: string;
+  text: string;
+  img: ImageName;
+  imgcaption: string;
+  tetromino: TetrominoName;
+};
+
+type SectionsProps = {
+  contents: SectionContent[];
+};
+
+const Sections = ({ contents }: SectionsProps) => {
   const allSections = contents.map((content) => {
     return (
-      <SwiperSlide>
+      <SwiperSlide key={content.title}>
         <div className="section">
           <div className="section-left">
             <div className="section-left__caption">{content.imgcaption}</div>
@@ -45,9 +62,7 @@ export default function Sections({ contents }) {
         pagination
         spaceBetween={50}
         slidesPerView={1}
-        keyboard={true}
-        /*         onSlideChange={() => console.log("slide change")}
-        onSwiper={(swiper) => console.log(swiper)} */
+        keyboard
       >
         {allSections}
         <SwiperSlide>
@@ -163,4 +178,6 @@ export default function Sections({ contents }) {
       </Swiper>
     </>
   );
-}
+};
+
+export default Sections;

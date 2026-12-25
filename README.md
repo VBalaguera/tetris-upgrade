@@ -3,7 +3,7 @@
 ## an unapologetic Tetris project made out of love, and with React
 
 ```sh
-npm install && cd tetris && npm run start
+pnpm install && pnpm dev
 ```
 
 This project was inspired by this [original tutorial](https://www.youtube.com/watch?v=rAUn1Lom6dw&ab_channel=freeCodeCamp.org).
