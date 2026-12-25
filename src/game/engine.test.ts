@@ -1,11 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { DIFFICULTIES, DIFFICULTY_NAMES } from "./difficulties";
+import { DIFFICULTY_NAMES } from "./difficulties";
 import {
   COLUMNS,
   ROWS,
   createGame,
   getPieceCells,
   getVisibleBoard,
+  hardDrop,
+  holdPiece,
   moveDown,
   moveSideways,
   rotate,
@@ -13,7 +15,14 @@ import {
   type Cell,
   type GameState,
 } from "./engine";
-import { PIECE_TYPES, ROTATIONS, type PieceType } from "./pieces";
+import {
+  PIECE_TYPES,
+  ROTATIONS,
+  type Offset,
+  type PieceType,
+  type Shape,
+} from "./pieces";
+import { getPoints } from "./scoring";
 
 const start = (first: PieceType, next: PieceType = "O"): GameState =>
   selectDifficulty(createGame(), "easy", first, next);
@@ -47,12 +56,43 @@ const rowExcept = (row: number, gaps: number[]): [number, number][] =>
 
 const fall = (state: GameState): GameState => moveDown(state, "O");
 
+const PIVOTS: Record<Exclude<PieceType, "O">, Offset> = {
+  I: [1, 1],
+  J: [1, 1],
+  L: [1, 2],
+  S: [1, 1],
+  T: [1, 1],
+  Z: [1, 1],
+};
+
+const turnAround = (shape: Shape, [row, col]: Offset, side: 1 | -1): string[] =>
+  shape
+    .map(([r, c]) => String([row + side * (c - col), col - side * (r - row)]))
+    .sort();
+
+const columnsOf = ({ piece }: GameState): number[] => [
+  ...new Set(getPieceCells(piece!).map(([, col]) => col)),
+].sort((a, b) => a - b);
+
 describe("pieces", () => {
   it.each(PIECE_TYPES)("%s has four distinct cells per rotation", (type) => {
     ROTATIONS[type].forEach((shape) => {
       expect(new Set(shape.map(String)).size).toBe(4);
     });
   });
+
+  it.each(Object.entries(PIVOTS))(
+    "%s turns around the same cell in every rotation",
+    (type, pivot) => {
+      const shapes = ROTATIONS[type as PieceType];
+      const side = shapes.length === 4 ? 1 : -1;
+      shapes.slice(1).forEach((shape, index) => {
+        expect(shape.map(String).sort()).toEqual(
+          turnAround(shapes[index], pivot, side),
+        );
+      });
+    },
+  );
 });
 
 describe("start and pause", () => {
@@ -98,6 +138,48 @@ describe("movement", () => {
     });
   });
 
+  it.each(PIECE_TYPES)("%s returns to its place after a full turn", (type) => {
+    ([-1, 1] as const).forEach((delta) => {
+      ROTATIONS[type].forEach((_, turns) => {
+        const turned = repeat(fall(start(type)), turns, rotate);
+        const pushed = repeat(turned, COLUMNS, (s) => moveSideways(s, delta));
+        const complete = repeat(pushed, ROTATIONS[type].length, rotate);
+        expect(complete.piece).toEqual(pushed.piece);
+      });
+    });
+  });
+
+  it.each([
+    ["J", -1, [0, 1], [0, 1, 2]],
+    ["L", 1, [8, 9], [7, 8, 9]],
+  ] as const)(
+    "keeps %s touching the wall while it turns",
+    (type, delta, upright, flat) => {
+      const pushed = repeat(start(type), COLUMNS, (s) =>
+        moveSideways(s, delta),
+      );
+      const turns = [0, 1, 2, 3, 4].map((times) =>
+        columnsOf(repeat(pushed, times, rotate)),
+      );
+      expect(turns).toEqual([upright, flat, upright, flat, upright]);
+    },
+  );
+
+  it("turns from the current column after moving away from the wall", () => {
+    const pushed = repeat(start("L"), COLUMNS, (s) => moveSideways(s, 1));
+    const moved = moveSideways(rotate(pushed), -1);
+    expect(columnsOf(moved)).toEqual([6, 7, 8]);
+    expect(columnsOf(rotate(moved))).toEqual([7, 8]);
+  });
+
+  it("stays off the wall when its cells there are occupied", () => {
+    const pushed = repeat(start("L"), COLUMNS, (s) => moveSideways(s, 1));
+    const blocked = withCells(repeat(pushed, 3, rotate), [[0, 9]]);
+    const turned = rotate(blocked);
+    expect(turned.piece!.rotation).toBe(0);
+    expect(columnsOf(turned)).toEqual([7, 8]);
+  });
+
   it("does not rotate into occupied cells", () => {
     const state = withCells(start("I"), [[1, 4]]);
     expect(rotate(state)).toBe(state);
@@ -123,20 +205,23 @@ describe("movement", () => {
 describe("next piece", () => {
   it("enters with its initial rotation", () => {
     const state = repeat(rotate(start("T", "I")), 17, fall);
-    expect(state.piece).toEqual({ type: "I", rotation: 0, row: 0, col: 4 });
+    expect(state.piece).toMatchObject({ type: "I", rotation: 0, row: 0, col: 4 });
     expect(state.next).toBe("O");
   });
 });
 
 describe("rows and score", () => {
-  it.each(DIFFICULTY_NAMES)("scores each cleared row on %s", (difficulty) => {
+  it.each(DIFFICULTY_NAMES)("scores two rows at once on %s", (difficulty) => {
     const base = selectDifficulty(createGame(), difficulty, "O", "O");
     const ready = withCells(base, [
       ...rowExcept(18, [4, 5]),
       ...rowExcept(19, [4, 5]),
     ]);
     const cleared = repeat(ready, 18, fall);
-    expect(cleared.score).toBe(2 * DIFFICULTIES[difficulty].pointsPerRow);
+    expect(cleared.score).toBe(
+      getPoints({ cleared: 2, level: 1, dropped: 0, difficulty }),
+    );
+    expect(cleared.rows).toBe(2);
     expect(cleared.board.flat().every((cell) => cell === null)).toBe(true);
     expect(getVisibleBoard(cleared).flat().filter(Boolean)).toHaveLength(4);
   });
@@ -166,5 +251,104 @@ describe("game over", () => {
       next: "L",
     });
     expect(restarted.board.flat().every((cell) => cell === null)).toBe(true);
+  });
+});
+
+describe("hard drop", () => {
+  it("locks the piece at the bottom and brings the next one", () => {
+    const dropped = hardDrop(start("O", "T"), "I");
+    expect(dropped.board[ROWS - 1][4]).toBe("O");
+    expect(dropped.board[ROWS - 2][5]).toBe("O");
+    expect(dropped.board.flat().filter(Boolean)).toHaveLength(4);
+    expect(dropped.piece).toMatchObject({ type: "T", rotation: 0, row: 0, col: 4 });
+    expect(dropped.next).toBe("I");
+  });
+
+  it("does not change the score without cleared rows", () => {
+    expect(hardDrop(start("O"), "I").score).toBe(0);
+  });
+
+  it("rewards the height only on cleared rows", () => {
+    const ready = withCells(start("O"), rowExcept(19, [4, 5]));
+    expect(hardDrop(ready, "I").score).toBe(76);
+    const lowered = repeat(ready, 10, fall);
+    expect(hardDrop(lowered, "I").score).toBe(56);
+    expect(repeat(ready, 18, fall).score).toBe(40);
+  });
+
+  it("scores with the level held before clearing the row", () => {
+    const ready = withCells(start("O"), rowExcept(19, [4, 5]));
+    const almost = { ...ready, rows: 19 };
+    const cleared = repeat(almost, 18, fall);
+    expect(cleared.rows).toBe(20);
+    expect(cleared.score).toBe(80);
+  });
+
+  it("is ignored unless the game is running", () => {
+    const idle = createGame();
+    const paused = selectDifficulty(start("T"), "easy", "I", "I");
+    expect(hardDrop(idle, "O")).toBe(idle);
+    expect(hardDrop(paused, "O")).toBe(paused);
+  });
+});
+
+describe("hold", () => {
+  it("stores the first piece and brings the next one", () => {
+    const held = holdPiece(repeat(rotate(start("T", "L")), 5, fall), "S");
+    expect(held).toMatchObject({
+      held: "T",
+      next: "S",
+      canHold: false,
+      piece: { type: "L", rotation: 0, row: 0, col: 4 },
+    });
+  });
+
+  it("works once until a piece is locked", () => {
+    const held = holdPiece(start("T", "L"), "S");
+    expect(holdPiece(held, "I")).toBe(held);
+    expect(hardDrop(held, "I").canHold).toBe(true);
+  });
+
+  it("swaps with the stored piece and keeps the next one", () => {
+    const locked = hardDrop(holdPiece(start("T", "L"), "S"), "I");
+    const swapped = holdPiece(rotate(locked), "O");
+    expect(swapped).toMatchObject({
+      held: "S",
+      next: "I",
+      canHold: false,
+      piece: { type: "T", rotation: 0, row: 0, col: 4 },
+    });
+    expect(swapped.board).toBe(locked.board);
+  });
+
+  it("ends the game when the incoming piece does not fit", () => {
+    const blocked = withCells(start("O", "I"), [[2, 5]]);
+    expect(holdPiece(blocked, "S").status).toBe("over");
+  });
+
+  it("is ignored unless the game is running", () => {
+    const idle = createGame();
+    const paused = selectDifficulty(start("T"), "easy", "I", "I");
+    expect(holdPiece(idle, "O")).toBe(idle);
+    expect(holdPiece(paused, "O")).toBe(paused);
+  });
+
+  it("starts empty in a new game", () => {
+    const over = { ...holdPiece(start("T"), "S"), status: "over" as const };
+    expect(selectDifficulty(over, "easy", "O", "I")).toMatchObject({
+      held: null,
+      canHold: true,
+      rows: 0,
+    });
+  });
+});
+
+describe("spawn count", () => {
+  it("changes only when a new piece enters", () => {
+    const state = start("T");
+    expect(fall(state).spawns).toBe(state.spawns);
+    expect(moveSideways(state, 1).spawns).toBe(state.spawns);
+    expect(hardDrop(state, "I").spawns).toBe(state.spawns + 1);
+    expect(holdPiece(state, "I").spawns).toBe(state.spawns + 1);
   });
 });

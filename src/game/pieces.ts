@@ -20,8 +20,8 @@ export const ROTATIONS: Record<PieceType, readonly Shape[]> = {
   J: [
     [[0, 1], [0, 2], [1, 1], [2, 1]],
     [[1, 0], [1, 1], [1, 2], [2, 2]],
-    [[0, 2], [1, 2], [2, 1], [2, 2]],
-    [[1, 1], [2, 1], [2, 2], [2, 3]],
+    [[0, 1], [1, 1], [2, 0], [2, 1]],
+    [[0, 0], [1, 0], [1, 1], [1, 2]],
   ],
   L: [
     [[0, 1], [0, 2], [1, 2], [2, 2]],
@@ -44,16 +44,6 @@ export const ROTATIONS: Record<PieceType, readonly Shape[]> = {
     [[0, 1], [1, 0], [1, 1], [2, 0]],
     [[1, 0], [1, 1], [2, 1], [2, 2]],
   ],
-};
-
-export const PIECE_COLORS: Record<PieceType, string> = {
-  I: "rgb(100, 34, 101)",
-  J: "rgb(238, 170, 31)",
-  L: "rgb(16, 154, 72)",
-  O: "rgb(153, 27, 30)",
-  S: "rgb(179, 90, 39)",
-  T: "rgb(38, 59, 130)",
-  Z: "rgb(0, 90, 157)",
 };
 
 export const randomPiece = (): PieceType =>

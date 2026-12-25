@@ -1,4 +1,3 @@
-import { PIECE_COLORS } from "../../game/pieces";
 import type { Board } from "../../game/engine";
 
 type CellGridProps = {
@@ -10,10 +9,7 @@ const CellGrid = ({ className, board }: CellGridProps) => (
   <div className={className}>
     {board.flatMap((cells, row) =>
       cells.map((cell, col) => (
-        <div
-          key={`${row}-${col}`}
-          style={cell ? { backgroundColor: PIECE_COLORS[cell] } : undefined}
-        />
+        <div key={`${row}-${col}`} data-piece={cell ?? undefined} />
       )),
     )}
   </div>

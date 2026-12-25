@@ -1,0 +1,53 @@
+[data-skin="elektronika"] {
+  font-variant-ligatures: none;
+}
+
+[data-skin="elektronika"] .board {
+  margin: 0 var(--cell) calc(var(--cell) * 2);
+}
+
+[data-skin="elektronika"] .board::before,
+[data-skin="elektronika"] .board::after,
+[data-skin="elektronika"] .grid,
+[data-skin="elektronika"] .grid::after {
+  font-size: calc(var(--cell) / 1.2);
+  line-height: var(--cell);
+  white-space: pre;
+}
+
+[data-skin="elektronika"] .board::before,
+[data-skin="elektronika"] .board::after {
+  position: absolute;
+  top: 0;
+}
+
+[data-skin="elektronika"] .board::before {
+  content: "<!\A<!\A<!\A<!\A<!\A<!\A<!\A<!\A<!\A<!\A<!\A<!\A<!\A<!\A<!\A<!\A<!\A<!\A<!\A<!\A<!";
+  left: calc(var(--cell) * -1);
+}
+
+[data-skin="elektronika"] .board::after {
+  content: "!>\A!>\A!>\A!>\A!>\A!>\A!>\A!>\A!>\A!>\A!>\A!>\A!>\A!>\A!>\A!>\A!>\A!>\A!>\A!>\A!>";
+  right: calc(var(--cell) * -1);
+}
+
+[data-skin="elektronika"] .grid::after {
+  content: "====================\A\\/\\/\\/\\/\\/\\/\\/\\/\\/\\/";
+  position: absolute;
+  top: 100%;
+  left: 0;
+}
+
+[data-skin="elektronika"] .grid div::before {
+  content: " .";
+}
+
+[data-skin="elektronika"] .mini-grid {
+  font-size: calc(var(--panel-cell) / 1.2);
+  line-height: var(--panel-cell);
+}
+
+[data-skin="elektronika"] .grid div[data-piece]::before,
+[data-skin="elektronika"] .mini-grid div[data-piece]::before {
+  content: "[]";
+}

@@ -1,6 +1,8 @@
 import type { Difficulty } from "./difficulties";
 import {
   createGame,
+  hardDrop,
+  holdPiece,
   moveDown,
   moveSideways,
   rotate,
@@ -17,6 +19,8 @@ export type GameAction =
       next: PieceType;
     }
   | { type: "down"; following: PieceType }
+  | { type: "drop"; following: PieceType }
+  | { type: "hold"; following: PieceType }
   | { type: "left" }
   | { type: "right" }
   | { type: "rotate" }
@@ -36,6 +40,10 @@ export const gameReducer = (
       );
     case "down":
       return moveDown(state, action.following);
+    case "drop":
+      return hardDrop(state, action.following);
+    case "hold":
+      return holdPiece(state, action.following);
     case "left":
       return moveSideways(state, -1);
     case "right":
