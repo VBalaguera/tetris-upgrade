@@ -18,8 +18,11 @@
 }
 
 .container {
+  --cell: 24px;
+  --panel-cell: 24px;
   display: flex;
   flex-direction: row;
+  gap: 10px;
   align-items: center;
   justify-content: center;
   margin: 1rem 0 0 0;
@@ -56,6 +59,8 @@
 .mobile-controls button {
   height: 3rem;
   width: 5rem;
+  padding: 0;
+  white-space: nowrap;
   font-family: "Raleway", sans-serif;
   font-weight: 500;
   margin: 5px 5px;
@@ -74,45 +79,56 @@
   color: var(--background);
 }
 
-.mobile-controls-up-right {
+.board {
+  position: relative;
+}
+
+.grid,
+.mini-grid {
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  align-content: center;
-  justify-content: center;
+  flex-wrap: wrap;
 }
 
 .grid {
-  width: 240px;
-  height: 480px;
-  display: flex;
-  flex-wrap: wrap;
-  background-color: var(--background);
-  margin: 0 10px;
-  border: 1px solid var(--accent);
+  width: calc(var(--cell) * 10);
+  height: calc(var(--cell) * 20);
 }
 
 .grid div {
-  height: 24px;
-  width: 24px;
+  height: var(--cell);
+  width: var(--cell);
+}
+
+.panels {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.panel h4 {
+  margin: 0 0 10px;
+}
+
+.panel--dimmed {
+  opacity: 0.4;
 }
 
 .mini-grid {
-  margin-top: 10px;
-  width: 96px;
-  height: 96px;
-  display: flex;
-  flex-wrap: wrap;
-  background-color: var(--background);
-  border: 1px solid var(--accent);
+  width: calc(var(--panel-cell) * 4);
+  height: calc(var(--panel-cell) * 4);
 }
 
 .mini-grid div {
-  height: 24px;
-  width: 24px;
+  height: var(--panel-cell);
+  width: var(--panel-cell);
 }
 
 @media screen and (max-width: 480px) {
+  .container {
+    --cell: 20px;
+    --panel-cell: 16px;
+  }
+
   h3 {
     font-size: 0.6rem;
   }
@@ -142,4 +158,5 @@
     width: 5rem;
     margin: 4px 10px;
     font-size: 0.8rem;
-  }}
+  }
+}
