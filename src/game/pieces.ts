@@ -46,5 +46,15 @@ export const ROTATIONS: Record<PieceType, readonly Shape[]> = {
   ],
 };
 
+export const FLAT_ROTATION: Record<PieceType, number> = {
+  I: 1,
+  J: 3,
+  L: 1,
+  O: 0,
+  S: 1,
+  T: 0,
+  Z: 1,
+};
+
 export const randomPiece = (): PieceType =>
   PIECE_TYPES[Math.floor(Math.random() * PIECE_TYPES.length)];
