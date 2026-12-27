@@ -1,57 +1,43 @@
-import { lazy, Suspense, useEffect, useRef } from "react";
+import { lazy, Suspense } from "react";
 import "./Game.css";
-import "./skins/elektronika.css";
-import { getVisibleBoard } from "../../game/engine";
-import { getSkin, SKINS } from "../../game/skins";
+import { isStarted } from "../../game/engine";
+import { getSkinStep } from "../../game/skins";
+import useGameFocus from "../../hooks/useGameFocus";
 import useTetris from "../../hooks/useTetris";
-import CellGrid from "./CellGrid";
 import GameHeader from "./GameHeader";
 import GameMenu from "./GameMenu";
 import Gamepad from "./Gamepad";
+import GamePanels from "./GamePanels";
+import GameStage from "./GameStage";
 import KeyLegend from "./KeyLegend";
-import PiecePanel from "./PiecePanel";
+import VersionSign from "./VersionSign";
+
+import.meta.glob("./skins/*.css", { eager: true });
 
 const DevTools = import.meta.env.DEV ? lazy(() => import("./DevTools")) : null;
 
 const Game = () => {
-  const { game, debug, level, actions, debugActions, controls } = useTetris();
-  const skin = getSkin(level, SKINS);
-  const section = useRef<HTMLElement>(null);
-  const isPlaying = game.status === "playing";
-  const isOver = game.status === "over";
-
-  useEffect(() => {
-    if (isPlaying) section.current?.scrollIntoView({ block: "nearest" });
-  }, [isPlaying]);
-
-  useEffect(() => {
-    if (isOver && document.activeElement instanceof HTMLElement) {
-      document.activeElement.blur();
-    }
-  }, [isOver]);
+  const { game, debug, level, skin, actions, debugActions, controls } =
+    useTetris();
+  const section = useGameFocus(game.status);
 
   return (
-    <section ref={section} className="game" id="game">
+    <section
+      ref={section}
+      className="game"
+      id="game"
+      data-skin={skin}
+      data-step={getSkinStep(level)}
+    >
       <GameHeader score={game.score} level={level} rows={game.rows} />
       <GameMenu
         difficulty={game.difficulty}
         select={actions.select}
         restart={actions.restart}
       />
-      <div className="stage" data-skin={skin}>
-        <div className="board">
-          <CellGrid className="grid" board={getVisibleBoard(game)} />
-          {isOver && (
-            <p className="board__message" role="status">
-              Game over
-            </p>
-          )}
-        </div>
-      </div>
-      <div className="panels" data-skin={skin}>
-        <PiecePanel label="Next" type={game.next} />
-        <PiecePanel label="Hold" type={game.held} isDimmed={!game.canHold} />
-      </div>
+      <VersionSign skin={skin} />
+      <GameStage game={game} />
+      <GamePanels next={game.next} held={game.held} canHold={game.canHold} />
       <KeyLegend />
       <Gamepad controls={controls} />
       {DevTools && (
@@ -59,9 +45,8 @@ const Game = () => {
           <DevTools
             debug={debug}
             level={level}
-            canChangeLevel={
-              game.status === "playing" || game.status === "paused"
-            }
+            skin={skin}
+            canChangeLevel={isStarted(game.status)}
             actions={debugActions}
           />
         </Suspense>

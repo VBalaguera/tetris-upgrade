@@ -1,17 +1,11 @@
-[data-skin="elektronika"] {
-  --columns: 12;
-  --rows: 22;
+[data-skin="elektronika"] .board,
+[data-skin="elektronika"] .panels {
   font-variant-ligatures: none;
-}
-
-[data-skin="elektronika"] .board {
-  margin: 0 var(--cell) calc(var(--cell) * 2);
 }
 
 [data-skin="elektronika"] .board::before,
 [data-skin="elektronika"] .board::after,
-[data-skin="elektronika"] .grid,
-[data-skin="elektronika"] .grid::after {
+[data-skin="elektronika"] .grid {
   font-size: calc(var(--cell) / 1.2);
   line-height: var(--cell);
   white-space: pre;
@@ -33,11 +27,20 @@
   right: calc(var(--cell) * -1);
 }
 
+[data-skin="elektronika"] .grid::before,
 [data-skin="elektronika"] .grid::after {
-  content: "====================\A\\/\\/\\/\\/\\/\\/\\/\\/\\/\\/";
   position: absolute;
   top: 100%;
   left: 0;
+}
+
+[data-skin="elektronika"] .grid::before {
+  content: "\\/\\/\\/\\/\\/\\/\\/\\/\\/\\/";
+  transform: translateY(45%) scaleY(0.7);
+}
+
+[data-skin="elektronika"] .grid::after {
+  content: "====================";
 }
 
 [data-skin="elektronika"] .grid div::before {

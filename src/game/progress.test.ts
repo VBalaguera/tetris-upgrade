@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { getInterval, getLevel } from "./levels";
 import { getPoints } from "./scoring";
-import { getSkin, SKINS } from "./skins";
+import { getSkin, getSkinStep, SKINS } from "./skins";
 
 describe("levels", () => {
   it.each([
@@ -51,7 +51,15 @@ describe("skins", () => {
     expect(sequence.join("")).toBe("aaabbbaa");
   });
 
-  it("stay on the only skin available", () => {
-    expect(getSkin(34, SKINS)).toBe("elektronika");
+  it("follow the historical order and return to the first at level 37", () => {
+    const sequence = SKINS.map((_, index) => getSkin(index * 3 + 1, SKINS));
+    expect(sequence).toEqual(SKINS);
+    expect(SKINS).toHaveLength(12);
+    expect(getSkin(36, SKINS)).toBe("tetris99");
+    expect(getSkin(37, SKINS)).toBe("elektronika");
+  });
+
+  it("count the levels inside each skin", () => {
+    expect([13, 14, 15, 16].map(getSkinStep)).toEqual([0, 1, 2, 0]);
   });
 });

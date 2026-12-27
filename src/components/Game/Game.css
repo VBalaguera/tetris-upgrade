@@ -68,9 +68,19 @@
   gap: 6px;
 }
 
+.version {
+  grid-area: version;
+  margin: 0;
+  overflow: hidden;
+  font-size: clamp(11px, 2vmin, 15px);
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .stage {
-  --columns: 10;
-  --rows: 20;
   grid-area: stage;
   container-type: size;
   display: grid;
@@ -80,8 +90,20 @@
 }
 
 .board {
-  --cell: min(100cqh / var(--rows), 100cqw / var(--columns));
+  --cell: min(100cqh / 22, 100cqw / 12);
+  --u: calc(var(--cell) / 20);
   position: relative;
+  isolation: isolate;
+  margin: var(--cell);
+}
+
+.board__frame {
+  position: absolute;
+  z-index: -1;
+  inset: calc(var(--u) * var(--edge, 0) * -1);
+  box-sizing: border-box;
+  border: calc(var(--u) * var(--edge, 0)) solid;
+  background: var(--field, var(--background));
 }
 
 .board__message {
@@ -92,8 +114,10 @@
   box-sizing: border-box;
   height: calc(var(--cell) * 3);
   margin: 0;
-  border: solid var(--accent);
+  border: solid;
   border-width: 1px 0;
+  background: var(--field, var(--background));
+  color: var(--ink, var(--accent));
   font-size: calc(var(--cell) * 1.2);
   font-weight: 700;
   line-height: calc(var(--cell) * 3 - 2px);
@@ -119,9 +143,28 @@
   opacity: 0.4;
 }
 
+.panel__frame {
+  --u: calc(var(--panel-cell) / 20);
+  width: fit-content;
+  background: var(--field, var(--background));
+  outline: var(--panel-line, 0);
+}
+
 .mini-grid {
   display: grid;
   grid-template: repeat(4, var(--panel-cell)) / repeat(4, var(--panel-cell));
+  transform: translate(
+    calc(var(--shift-col) * var(--panel-cell)),
+    calc(var(--shift-row) * var(--panel-cell))
+  );
+}
+
+.grid,
+.mini-grid,
+.grid div,
+.mini-grid div {
+  box-sizing: border-box;
+  background-color: transparent;
 }
 
 .legend {
@@ -159,25 +202,31 @@
     grid-template:
       "header header" auto
       "menu menu" auto
+      "version version" auto
       "dev dev" auto
       "stage panels" minmax(0, 1fr)
       "pad pad" auto / minmax(0, 1fr) auto;
   }
 
   .game-header {
-    justify-self: center;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    white-space: nowrap;
   }
 
   .game h1 {
-    font-size: clamp(16px, 4.6vw, 34px);
+    font-size: min(4.2vw, 32px);
   }
 
   .stats {
-    font-size: clamp(12px, 3.4vw, 20px);
+    display: flex;
+    gap: min(1.6vw, 16px);
+    font-size: min(3vw, 22px);
   }
 
-  .stats span {
-    margin: 0 6px;
+  .version {
+    margin: -3px 0;
   }
 
   .game-menu {
@@ -202,6 +251,7 @@
     grid-template:
       "header header" auto
       "menu menu" auto
+      "version version" auto
       "dev dev" auto
       "stage panels" minmax(0, 1fr)
       "legend legend" auto
@@ -220,13 +270,15 @@
     grid-template:
       "header stage panels" auto
       "menu stage legend" auto
+      "version stage legend" auto
       "dev stage legend" minmax(0, 1fr)
       "cross stage actions" auto
       "cross stage system" auto / minmax(0, 1fr) minmax(0, 60vh) minmax(0, 1fr);
   }
 
   .game-header,
-  .game-menu {
+  .game-menu,
+  .version {
     justify-self: end;
     width: min(100%, 360px);
   }
@@ -239,6 +291,10 @@
 
   .game-header {
     text-align: left;
+  }
+
+  .version {
+    white-space: normal;
   }
 
   .game h1 {

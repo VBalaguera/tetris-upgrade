@@ -1,0 +1,62 @@
+[data-skin="ds"] {
+  --edge: 6;
+  --field: #182858;
+  --ink: white;
+  --panel-line: 2px solid #48a818;
+
+  .board__frame {
+    border-color: #48a818;
+    border-radius: calc(var(--u) * 6);
+    outline: calc(var(--u) * 2) solid #98e808;
+  }
+
+  [data-piece] {
+    border: calc(var(--u) * 2) solid;
+    border-color: var(--light) var(--dark) var(--dark) var(--light);
+    background: linear-gradient(135deg, white, var(--fill) 70%) center /
+        calc(var(--u) * 8) calc(var(--u) * 8) no-repeat,
+      var(--fill);
+  }
+
+  [data-piece="I"] {
+    --light: #c0ffff;
+    --fill: #48d8f8;
+    --dark: #2098c0;
+  }
+
+  [data-piece="J"] {
+    --light: #c8c8ff;
+    --fill: #7878f0;
+    --dark: #4040b0;
+  }
+
+  [data-piece="L"] {
+    --light: #ffe0a0;
+    --fill: #f8a030;
+    --dark: #b86808;
+  }
+
+  [data-piece="O"] {
+    --light: #ffffc0;
+    --fill: #f8d840;
+    --dark: #b89808;
+  }
+
+  [data-piece="S"] {
+    --light: #a8ffa8;
+    --fill: #30d030;
+    --dark: #108810;
+  }
+
+  [data-piece="T"] {
+    --light: #ffc8ff;
+    --fill: #e868e8;
+    --dark: #a030a0;
+  }
+
+  [data-piece="Z"] {
+    --light: #ffa8a8;
+    --fill: #f83838;
+    --dark: #a81010;
+  }
+}

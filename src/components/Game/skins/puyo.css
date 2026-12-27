@@ -1,0 +1,58 @@
+[data-skin="puyo"] {
+  --edge: 6;
+  --field: #2c2438;
+  --ink: white;
+  --panel-line: 2px solid #1878d8;
+
+  .board__frame {
+    border-color: #1878d8;
+    border-radius: calc(var(--u) * 3);
+    outline: calc(var(--u) * 2) solid white;
+  }
+
+  .grid {
+    background: linear-gradient(rgb(255 255 255 / 0.07) 1px, transparent 1px) 0 0 /
+        var(--cell) var(--cell),
+      linear-gradient(90deg, rgb(255 255 255 / 0.07) 1px, transparent 1px) 0 0 /
+        var(--cell) var(--cell);
+  }
+
+  [data-piece] {
+    border: solid rgb(0 0 0 / 0.35);
+    border-width: 0 var(--u) var(--u) 0;
+    background: linear-gradient(
+        rgb(255 255 255 / 0.45),
+        rgb(255 255 255 / 0.12) 45%,
+        transparent 45%
+      ),
+      var(--fill);
+  }
+
+  [data-piece="I"] {
+    --fill: #18a8e8;
+  }
+
+  [data-piece="J"] {
+    --fill: #1050c8;
+  }
+
+  [data-piece="L"] {
+    --fill: #f07010;
+  }
+
+  [data-piece="O"] {
+    --fill: #f8c010;
+  }
+
+  [data-piece="S"] {
+    --fill: #50c020;
+  }
+
+  [data-piece="T"] {
+    --fill: #9028b0;
+  }
+
+  [data-piece="Z"] {
+    --fill: #d81828;
+  }
+}

@@ -1,4 +1,4 @@
-import type { Controls } from "../hooks/useTetris";
+import type { Controls } from "../hooks/controls";
 
 type PadButtonSpec = {
   name: string;

@@ -1,6 +1,7 @@
 export type PieceType = "I" | "J" | "L" | "O" | "S" | "T" | "Z";
 export type Offset = readonly [row: number, col: number];
 export type Shape = readonly Offset[];
+export type Side = "n" | "e" | "s" | "w";
 
 export const PIECE_TYPES: readonly PieceType[] = [
   "I",
@@ -55,6 +56,28 @@ export const FLAT_ROTATION: Record<PieceType, number> = {
   T: 0,
   Z: 1,
 };
+
+const SIDES: readonly Side[] = ["n", "e", "s", "w"];
+
+export const SIDE_OFFSETS: Record<Side, Offset> = {
+  n: [-1, 0],
+  e: [0, 1],
+  s: [1, 0],
+  w: [0, -1],
+};
+
+export const OPPOSITE_SIDES: Record<Side, Side> = {
+  n: "s",
+  e: "w",
+  s: "n",
+  w: "e",
+};
+
+export const getJoins = (shape: Shape, [row, col]: Offset): Side[] =>
+  SIDES.filter((side) => {
+    const [down, right] = SIDE_OFFSETS[side];
+    return shape.some(([r, c]) => r === row + down && c === col + right);
+  });
 
 export const randomPiece = (): PieceType =>
   PIECE_TYPES[Math.floor(Math.random() * PIECE_TYPES.length)];

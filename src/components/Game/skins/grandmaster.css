@@ -1,0 +1,55 @@
+[data-skin="grandmaster"] {
+  --edge: 6;
+  --field: #06141a;
+  --ink: #d8d8d8;
+  --panel-line: 2px solid #909090;
+
+  .board__frame {
+    border-color: #d8d8d8 #909090 #808080 #c8c8c8;
+    outline: var(--u) solid #505050;
+  }
+
+  [data-piece] {
+    border: solid rgb(0 0 0 / 0.45);
+    border-width: 0 var(--u) var(--u) 0;
+    background: linear-gradient(
+        rgb(255 255 255 / 0.25),
+        transparent 40%,
+        rgb(0 0 0 / 0.3)
+      ),
+      var(--fill);
+    filter: brightness(1.15);
+  }
+
+  .grid [data-piece]:not([data-active]) {
+    filter: brightness(0.62);
+  }
+
+  [data-piece="I"] {
+    --fill: #f85010;
+  }
+
+  [data-piece="J"] {
+    --fill: #1860f0;
+  }
+
+  [data-piece="L"] {
+    --fill: #f89018;
+  }
+
+  [data-piece="O"] {
+    --fill: #d8c010;
+  }
+
+  [data-piece="S"] {
+    --fill: #d030c8;
+  }
+
+  [data-piece="T"] {
+    --fill: #18b8c8;
+  }
+
+  [data-piece="Z"] {
+    --fill: #38c818;
+  }
+}

@@ -1,0 +1,101 @@
+[data-skin="atari"] {
+  --edge: 5;
+  --field: black;
+  --ink: #e0b800;
+  --panel-line: 2px solid #986898;
+
+  .board__frame {
+    border-color: #484898;
+    border-top-width: 0;
+    outline: calc(var(--u) * 2) solid #986898;
+  }
+
+  [data-piece] {
+    position: relative;
+  }
+
+  [data-piece]::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--fill);
+    border: 0 solid;
+    border-color: var(--top) var(--right) var(--bottom) var(--left);
+  }
+
+  [data-piece]:not([data-joins~="n"])::before {
+    top: calc(var(--u) * 0.5);
+    border-top-width: calc(var(--u) * 4);
+  }
+
+  [data-piece]:not([data-joins~="e"])::before {
+    right: calc(var(--u) * 0.5);
+    border-right-width: calc(var(--u) * 4);
+  }
+
+  [data-piece]:not([data-joins~="s"])::before {
+    bottom: calc(var(--u) * 0.5);
+    border-bottom-width: calc(var(--u) * 4);
+  }
+
+  [data-piece]:not([data-joins~="w"])::before {
+    left: calc(var(--u) * 0.5);
+    border-left-width: calc(var(--u) * 4);
+  }
+
+  [data-piece="I"] {
+    --fill: #f80000;
+    --top: #ffb8e0;
+    --right: #ff4848;
+    --bottom: #480048;
+    --left: #b80000;
+  }
+
+  [data-piece="J"] {
+    --fill: #e0b800;
+    --top: #ffff98;
+    --right: #e0e048;
+    --bottom: #686848;
+    --left: #989800;
+  }
+
+  [data-piece="L"] {
+    --fill: #e000e0;
+    --top: #e098e0;
+    --right: #ff48e0;
+    --bottom: #480098;
+    --left: #980098;
+  }
+
+  [data-piece="O"] {
+    --fill: #0048e0;
+    --top: #b8b8e0;
+    --right: #4898e0;
+    --bottom: #000048;
+    --left: #002098;
+  }
+
+  [data-piece="S"] {
+    --fill: #00c0c0;
+    --top: #b0ffff;
+    --right: #60e8e8;
+    --bottom: #004058;
+    --left: #008080;
+  }
+
+  [data-piece="T"] {
+    --fill: #48b800;
+    --top: #b8ff98;
+    --right: #98e048;
+    --bottom: #004848;
+    --left: #006800;
+  }
+
+  [data-piece="Z"] {
+    --fill: #ff9800;
+    --top: #ffe098;
+    --right: #ffb848;
+    --bottom: #482048;
+    --left: #b86800;
+  }
+}
