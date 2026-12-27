@@ -1,0 +1,235 @@
+.pad {
+  --pad-dark: #0b3d20;
+  --pad-body: #1c5c36;
+  --pad-shadow: #0b7a3a;
+  --pad-light: #b8ffd3;
+  display: grid;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.pad,
+.pad-cross,
+.pad-actions,
+.pad-system {
+  touch-action: none;
+}
+
+.pad .pad-button {
+  border: 0;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.pad-cross {
+  grid-area: cross;
+  display: grid;
+  grid-template: repeat(3, var(--key)) / repeat(3, var(--key));
+  width: calc(var(--key) * 3);
+  filter: drop-shadow(0 3px 0 var(--pad-dark));
+  background: none;
+}
+
+.pad-cross::before {
+  content: "";
+  grid-area: 2 / 2;
+  background-color: var(--pad-body);
+}
+
+.pad-cross .pad-button {
+  background-color: var(--pad-body);
+}
+
+.pad-cross .pad-button::before {
+  content: "";
+  display: block;
+  width: 40%;
+  aspect-ratio: 1;
+  margin: auto;
+  background-color: var(--accent);
+  clip-path: polygon(50% 12%, 95% 85%, 5% 85%);
+}
+
+.pad-cross .pad-button[data-pressed] {
+  background-color: var(--accent);
+}
+
+.pad-cross .pad-button[data-pressed]::before {
+  background-color: var(--background);
+}
+
+.pad-cross .pad-button--up {
+  grid-area: 1 / 2;
+  border-radius: 6px 6px 0 0;
+}
+
+.pad-cross .pad-button--left {
+  grid-area: 2 / 1;
+  border-radius: 6px 0 0 6px;
+}
+
+.pad-cross .pad-button--right {
+  grid-area: 2 / 3;
+  border-radius: 0 6px 6px 0;
+}
+
+.pad-cross .pad-button--down {
+  grid-area: 3 / 2;
+  border-radius: 0 0 6px 6px;
+}
+
+.pad-button--left::before {
+  transform: rotate(-90deg);
+}
+
+.pad-button--right::before {
+  transform: rotate(90deg);
+}
+
+.pad-button--down::before {
+  transform: rotate(180deg);
+}
+
+.pad-actions {
+  grid-area: actions;
+  display: flex;
+  gap: calc(var(--key) * 0.3);
+  align-items: center;
+}
+
+.pad-actions .pad-button {
+  width: calc(var(--key) * 1.4);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background-color: var(--accent);
+  color: var(--background);
+  font-size: calc(var(--key) * 0.5);
+  font-weight: 700;
+  box-shadow: 0 4px 0 var(--pad-shadow);
+}
+
+.pad-actions .pad-button[data-pressed] {
+  background-color: var(--pad-light);
+  box-shadow: none;
+}
+
+.pad-button--b {
+  transform: translateY(calc(var(--key) * 0.45));
+}
+
+.pad-button--a {
+  transform: translateY(calc(var(--key) * -0.45));
+}
+
+.pad-system {
+  grid-area: system;
+  display: flex;
+  gap: 10px;
+}
+
+.pad-system .pad-button {
+  display: grid;
+  gap: 4px;
+  justify-items: center;
+  align-content: center;
+  min-width: 44px;
+  min-height: 36px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.pad-system .pad-button::before {
+  content: "";
+  width: 44px;
+  height: 13px;
+  border-radius: 7px;
+  background-color: var(--pad-body);
+  box-shadow: 0 2px 0 var(--pad-dark);
+}
+
+.pad-system .pad-button[data-pressed]::before {
+  background-color: var(--accent);
+  box-shadow: none;
+}
+
+@media not all and (min-aspect-ratio: 1/1) {
+  .pad {
+    --key: clamp(38px, min(12.4vw, 7vh), 78px);
+    grid-area: pad;
+    grid-template: "cross system actions" auto / auto 1fr auto;
+    align-items: center;
+    padding: 4px 6px 8px;
+  }
+
+  .pad-system {
+    flex-direction: column;
+    align-items: center;
+    align-self: end;
+    gap: 4px;
+  }
+}
+
+@media (min-aspect-ratio: 1/1) {
+  .pad {
+    --key: min(68px, max(44px, 11vh), var(--side) / 3.5);
+    display: contents;
+  }
+
+  .pad-cross {
+    justify-self: center;
+    align-self: end;
+  }
+
+  .pad-actions {
+    justify-self: center;
+    padding: calc(var(--key) * 0.45) 0;
+  }
+
+  .pad-system {
+    flex-wrap: wrap;
+    justify-content: center;
+    justify-self: center;
+  }
+}
+
+@media (min-aspect-ratio: 1/1) and (max-height: 330px) {
+  .pad {
+    --key: min(44px, 14vh, var(--side) / 3.5);
+  }
+
+  .pad-cross {
+    filter: none;
+  }
+
+  .pad-system .pad-button {
+    min-height: 28px;
+  }
+}
+
+@media (min-aspect-ratio: 1/1) and (max-aspect-ratio: 4/3) and (max-height: 520px) {
+  .pad {
+    --key: min(44px, var(--side) / 3.5);
+  }
+
+  .pad-system {
+    gap: 4px;
+  }
+
+  .pad-system .pad-button {
+    min-width: 36px;
+    min-height: 26px;
+    font-size: 9px;
+  }
+
+  .pad-system .pad-button::before {
+    width: 32px;
+    height: 10px;
+  }
+}
+
+@media not all and (any-pointer: coarse) {
+  .pad {
+    display: none;
+  }
+}

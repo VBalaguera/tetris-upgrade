@@ -18,7 +18,7 @@ const PiecePanel = ({ label, type, isDimmed = false }: PiecePanelProps) => {
   );
   return (
     <div className={isDimmed ? "panel panel--dimmed" : "panel"}>
-      <h4>{label}</h4>
+      <h2>{label}</h2>
       <CellGrid className="mini-grid" board={board} />
     </div>
   );

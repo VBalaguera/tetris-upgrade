@@ -1,4 +1,4 @@
-import type { Difficulty } from "./difficulties";
+import { DIFFICULTY_NAMES, type Difficulty } from "./difficulties";
 import {
   createGame,
   hardDrop,
@@ -18,6 +18,8 @@ export type GameAction =
       first: PieceType;
       next: PieceType;
     }
+  | { type: "start"; first: PieceType; next: PieceType }
+  | { type: "nextDifficulty" }
   | { type: "down"; following: PieceType }
   | { type: "drop"; following: PieceType }
   | { type: "hold"; following: PieceType }
@@ -25,6 +27,11 @@ export type GameAction =
   | { type: "right" }
   | { type: "rotate" }
   | { type: "restart" };
+
+const followingDifficulty = (difficulty: Difficulty): Difficulty =>
+  DIFFICULTY_NAMES[
+    (DIFFICULTY_NAMES.indexOf(difficulty) + 1) % DIFFICULTY_NAMES.length
+  ];
 
 export const gameReducer = (
   state: GameState,
@@ -38,6 +45,17 @@ export const gameReducer = (
         action.first,
         action.next,
       );
+    case "start":
+      return selectDifficulty(
+        state,
+        state.difficulty,
+        action.first,
+        action.next,
+      );
+    case "nextDifficulty":
+      return state.status === "playing"
+        ? state
+        : { ...state, difficulty: followingDifficulty(state.difficulty) };
     case "down":
       return moveDown(state, action.following);
     case "drop":
@@ -51,6 +69,6 @@ export const gameReducer = (
     case "rotate":
       return rotate(state);
     case "restart":
-      return createGame();
+      return { ...createGame(), difficulty: state.difficulty };
   }
 };

@@ -1,112 +1,118 @@
 .game {
-  display: flex;
-  flex-direction: column;
-  width: 100vw;
+  --gap: clamp(6px, 1.6vmin, 20px);
+  position: relative;
+  box-sizing: border-box;
+  display: grid;
+  gap: var(--gap);
+  width: 100%;
   height: 100vh;
+  height: 100dvh;
+  padding: var(--gap);
+  overflow: hidden;
   background-color: var(--background);
   color: var(--accent);
+}
+
+.game button {
+  min-width: 0;
+  padding: 0;
+  background-color: var(--background);
+  color: inherit;
+  border: 1px solid;
+  border-radius: 0;
+  font: inherit;
+  font-size: clamp(11px, 2vmin, 15px);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.game button[aria-pressed="true"] {
+  background-color: var(--accent);
+  color: var(--background);
+}
+
+.game button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+@media (hover: hover) {
+  .game-menu button:hover {
+    background-color: var(--accent);
+    color: var(--background);
+  }
+}
+
+.game-header {
+  grid-area: header;
 }
 
 .game h1 {
-  margin: 10px;
-  font-size: calc(1vmin + 2vmax);
+  margin: 0;
 }
 
-.score {
+.stats {
+  margin: 0;
+  font-weight: 700;
+}
+
+.stats b {
+  padding: 0 2px;
   background-color: var(--accent);
   color: var(--background);
 }
 
-.container {
-  --cell: 24px;
-  --panel-cell: 24px;
-  display: flex;
-  flex-direction: row;
-  gap: 10px;
-  align-items: center;
-  justify-content: center;
-  margin: 1rem 0 0 0;
+.game-menu {
+  grid-area: menu;
+  display: grid;
+  gap: 6px;
 }
 
-.game_start {
-  height: 7rem;
-  width: 100%;
-  display: flex;
-  flex-direction: row;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-}
-
-.game_start button {
-  height: 1.5rem;
-  width: 7rem;
-  margin: 5px 10px;
-  background-color: var(--background);
-  color: var(--accent);
-  border: 1px solid var(--accent);
-  transition: all 0.5s ease-in-out;
-}
-
-.mobile-controls {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 1rem;
-}
-
-.mobile-controls button {
-  height: 3rem;
-  width: 5rem;
-  padding: 0;
-  white-space: nowrap;
-  font-family: "Raleway", sans-serif;
-  font-weight: 500;
-  margin: 5px 5px;
-  font-size: 0.8rem;
-  background-color: var(--background);
-  color: var(--accent);
-  border: 1px solid var(--accent);
-  transition: all 0.5s ease-in-out;
-}
-
-.game_start button:hover,
-.mobile-controls button:hover {
-  transition: all 0.5s ease-in-out;
-  cursor: pointer;
-  background-color: var(--accent);
-  color: var(--background);
+.stage {
+  --columns: 10;
+  --rows: 20;
+  grid-area: stage;
+  container-type: size;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 0;
 }
 
 .board {
+  --cell: min(100cqh / var(--rows), 100cqw / var(--columns));
   position: relative;
 }
 
-.grid,
-.mini-grid {
-  display: flex;
-  flex-wrap: wrap;
+.board__message {
+  position: absolute;
+  top: calc(var(--cell) * 8);
+  left: 0;
+  right: 0;
+  box-sizing: border-box;
+  height: calc(var(--cell) * 3);
+  margin: 0;
+  border: solid var(--accent);
+  border-width: 1px 0;
+  font-size: calc(var(--cell) * 1.2);
+  font-weight: 700;
+  line-height: calc(var(--cell) * 3 - 2px);
 }
 
 .grid {
-  width: calc(var(--cell) * 10);
-  height: calc(var(--cell) * 20);
-}
-
-.grid div {
-  height: var(--cell);
-  width: var(--cell);
+  display: grid;
+  grid-template: repeat(20, var(--cell)) / repeat(10, var(--cell));
 }
 
 .panels {
+  --panel-cell: clamp(12px, 2.4vmin, 22px);
+  grid-area: panels;
   display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
 }
 
-.panel h4 {
-  margin: 0 0 10px;
+.panel h2 {
+  margin: 0 0 8px;
+  font-size: 14px;
 }
 
 .panel--dimmed {
@@ -114,49 +120,233 @@
 }
 
 .mini-grid {
-  width: calc(var(--panel-cell) * 4);
-  height: calc(var(--panel-cell) * 4);
+  display: grid;
+  grid-template: repeat(4, var(--panel-cell)) / repeat(4, var(--panel-cell));
 }
 
-.mini-grid div {
-  height: var(--panel-cell);
-  width: var(--panel-cell);
+.legend {
+  grid-area: legend;
+  display: none;
+  flex-wrap: wrap;
+  align-content: start;
+  gap: 4px 10px;
+  margin: 0;
+  font-size: 11px;
+  text-align: left;
 }
 
-@media screen and (max-width: 480px) {
-  .container {
-    --cell: 20px;
-    --panel-cell: 16px;
+.legend__key {
+  display: flex;
+  gap: 5px;
+}
+
+.legend dt {
+  justify-self: start;
+  min-width: 12px;
+  padding: 1px 6px;
+  border: 1px solid;
+  border-radius: 4px;
+  text-align: center;
+}
+
+.legend dd {
+  align-self: center;
+  margin: 0;
+}
+
+@media not all and (min-aspect-ratio: 1/1) {
+  .game {
+    grid-template:
+      "header header" auto
+      "menu menu" auto
+      "dev dev" auto
+      "stage panels" minmax(0, 1fr)
+      "pad pad" auto / minmax(0, 1fr) auto;
   }
 
-  h3 {
-    font-size: 0.6rem;
+  .game-header {
+    justify-self: center;
   }
 
-  h5 {
-    font-size: 0.5rem;
+  .game h1 {
+    font-size: clamp(16px, 4.6vw, 34px);
   }
 
-  .game_start {
-    height: 3rem;
+  .stats {
+    font-size: clamp(12px, 3.4vw, 20px);
   }
 
-  .game_start button {
-    height: 1.5rem;
-    width: 5rem;
-    margin: 2px 5px;
-    font-size: 0.8rem;
+  .stats span {
+    margin: 0 6px;
   }
 
-  .mobile-controls {
-    margin: 0;
-    padding: 0;
+  .game-menu {
+    grid-template-columns: repeat(6, 1fr);
+    gap: 4px;
   }
 
-  .mobile-controls button {
-    height: 2rem;
-    width: 5rem;
-    margin: 4px 10px;
-    font-size: 0.8rem;
+  .game-menu button {
+    height: clamp(30px, 4.4vh, 44px);
+    font-size: clamp(10px, 2.9vw, 16px);
+  }
+
+  .panels {
+    flex-direction: column;
+    justify-content: center;
+    gap: 24px;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .game {
+    grid-template:
+      "header header" auto
+      "menu menu" auto
+      "dev dev" auto
+      "stage panels" minmax(0, 1fr)
+      "legend legend" auto
+      "pad pad" auto / minmax(0, 1fr) auto;
+  }
+
+  .legend {
+    display: flex;
+    justify-content: center;
+  }
+}
+
+@media (min-aspect-ratio: 1/1) {
+  .game {
+    --side: calc((100vw - 60vh) / 2);
+    grid-template:
+      "header stage panels" auto
+      "menu stage legend" auto
+      "dev stage legend" minmax(0, 1fr)
+      "cross stage actions" auto
+      "cross stage system" auto / minmax(0, 1fr) minmax(0, 60vh) minmax(0, 1fr);
+  }
+
+  .game-header,
+  .game-menu {
+    justify-self: end;
+    width: min(100%, 360px);
+  }
+
+  .panels,
+  .legend {
+    justify-self: start;
+    width: min(100%, 360px);
+  }
+
+  .game-header {
+    text-align: left;
+  }
+
+  .game h1 {
+    font-size: min(clamp(16px, 4.6vh, 40px), var(--side) / 6);
+  }
+
+  .stats {
+    display: grid;
+    gap: clamp(0px, 0.8vh, 8px);
+    font-size: min(clamp(12px, 2.8vh, 22px), var(--side) / 9);
+  }
+
+  .stats span {
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .game-menu {
+    grid-template-columns: repeat(auto-fit, minmax(max(4.7em, 30%), 1fr));
+    font-size: clamp(11px, 2vmin, 15px);
+  }
+
+  .game-menu button {
+    height: clamp(28px, 5.6vh, 44px);
+    font-size: inherit;
+  }
+
+  .legend {
+    justify-content: start;
+  }
+
+  .panels {
+    --panel-cell: min(clamp(12px, 2.4vmin, 22px), var(--side) / 10);
+    justify-content: start;
+    gap: clamp(6px, min(6vh, var(--side) / 10), 64px);
+  }
+}
+
+@media (min-aspect-ratio: 1/1) and (max-height: 480px) {
+  .stats {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 8px;
+  }
+
+  .stats span {
+    display: block;
+  }
+}
+
+@media (min-aspect-ratio: 1/1) and (max-height: 330px) {
+  .game {
+    --gap: 4px;
+  }
+
+  .game-menu {
+    gap: 4px;
+  }
+
+  .game-menu button {
+    height: 22px;
+  }
+
+  .panels {
+    --panel-cell: min(10px, var(--side) / 10);
+  }
+
+  .panel h2 {
+    margin: 0 0 2px;
+  }
+}
+
+@media (min-aspect-ratio: 1/1) and (max-aspect-ratio: 4/3) and (max-height: 520px) {
+  .game {
+    --gap: 4px;
+  }
+
+  .game-menu {
+    gap: 4px;
+    font-size: min(11px, var(--side) / 8);
+  }
+
+  .game-menu button {
+    height: min(24px, 5vh);
+  }
+
+  .panel h2 {
+    margin: 0 0 2px;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (min-height: 600px) and (min-aspect-ratio: 4/3) {
+  .legend {
+    display: grid;
+    gap: 6px;
+    font-size: 13px;
+  }
+
+  .legend__key {
+    display: grid;
+    grid-template-columns: 50px 1fr;
+    gap: 11px;
+  }
+}
+
+@media (any-pointer: coarse) and (min-aspect-ratio: 1/1) and (max-height: 399px),
+  (any-pointer: coarse) and (min-aspect-ratio: 1/1) and (max-width: 639px) {
+  .legend {
+    display: none;
   }
 }

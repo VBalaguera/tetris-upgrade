@@ -1,0 +1,166 @@
+.game .dev-toggle {
+  position: absolute;
+  z-index: 3;
+  top: var(--gap);
+  right: var(--gap);
+  width: 44px;
+  height: 28px;
+  border-style: dashed;
+}
+
+.dev {
+  display: grid;
+  gap: 8px;
+  padding: 8px;
+  border: 1px dashed;
+  font-size: 12px;
+  text-align: left;
+}
+
+.dev__title {
+  margin: 0;
+}
+
+.dev__pieces {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 4px;
+}
+
+.game .dev__pieces button {
+  display: grid;
+  place-items: center;
+  height: 34px;
+  font-size: 10px;
+}
+
+.dev-icon {
+  display: grid;
+  --unit: 6px;
+  grid-auto-columns: var(--unit);
+  grid-auto-rows: var(--unit);
+  gap: 1px;
+  background: none;
+}
+
+.dev-icon span {
+  background-color: currentColor;
+}
+
+.dev__line {
+  display: grid;
+  gap: 6px;
+}
+
+.game .dev__line button {
+  height: 30px;
+}
+
+.dev-step {
+  display: grid;
+  grid-template-columns: 26px 1fr 26px;
+  align-items: center;
+  text-align: center;
+  white-space: nowrap;
+}
+
+@media not all and (min-aspect-ratio: 1/1) {
+  .dev {
+    grid-area: dev;
+    gap: 6px;
+    padding: 6px;
+  }
+
+  .dev__title {
+    display: none;
+  }
+
+  .dev__line {
+    grid-template-columns: auto 1fr;
+  }
+
+  .dev__line,
+  .game .dev__line button {
+    font-size: clamp(10.5px, 2.9vw, 14px);
+  }
+
+  .dev-step {
+    grid-template-columns: 24px 1fr 24px;
+    column-gap: clamp(1px, 0.6vw, 8px);
+  }
+}
+
+@media (min-aspect-ratio: 1/1) {
+  .dev {
+    position: absolute;
+    z-index: 2;
+    top: 0;
+    left: 0;
+    box-sizing: border-box;
+    width: calc((100% - 60vh) / 2 - var(--gap));
+  }
+
+  .dev__pieces {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .dev-icon {
+    --unit: clamp(2px, var(--side) / 36, 6px);
+  }
+
+  .dev__line {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .dev__line > * {
+    flex: 1 1 92px;
+  }
+}
+
+@media (min-aspect-ratio: 1/1) and (min-height: 640px) {
+  .dev {
+    position: static;
+    grid-area: dev;
+    justify-self: end;
+    align-self: center;
+    width: min(100%, 360px);
+  }
+}
+
+@media (min-aspect-ratio: 1/1) and (max-height: 360px) {
+  .dev {
+    gap: 6px;
+    padding: 6px;
+  }
+
+  .dev__title {
+    display: none;
+  }
+
+  .dev__pieces {
+    grid-template-columns: 28px repeat(7, 1fr);
+    gap: 2px;
+  }
+
+  .dev-icon {
+    --unit: 3px;
+  }
+
+  .game .dev__pieces button,
+  .game .dev__line button {
+    height: 26px;
+  }
+}
+
+@media (min-aspect-ratio: 1/1) and (max-aspect-ratio: 5/4) {
+  .game .dev-toggle {
+    top: auto;
+    right: auto;
+    bottom: var(--gap);
+    left: var(--gap);
+    width: min(44px, var(--side) / 3.8);
+    height: min(28px, var(--side) / 5);
+    font-size: min(12px, var(--side) / 10);
+  }
+}
