@@ -7,6 +7,7 @@ const KEYS = {
   Space: "Drop",
   P: "Start / Pause",
   R: "Restart",
+  ...(import.meta.env.DEV && { Q: "Style" }),
 };
 
 const KeyLegend = () => (

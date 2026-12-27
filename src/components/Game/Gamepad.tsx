@@ -1,6 +1,6 @@
 import "./Gamepad.css";
 import { PAD_GROUPS } from "../../data/padGroups";
-import type { Controls } from "../../hooks/useTetris";
+import type { Controls } from "../../hooks/controls";
 import PadButton from "./PadButton";
 
 type GamepadProps = {

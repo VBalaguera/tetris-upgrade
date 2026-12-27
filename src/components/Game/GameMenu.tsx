@@ -4,7 +4,7 @@ import {
   DIFFICULTY_NAMES,
   type Difficulty,
 } from "../../game/difficulties";
-import type { GameActions } from "../../hooks/useTetris";
+import type { GameActions } from "../../hooks/controls";
 
 type GameMenuProps = Pick<GameActions, "select" | "restart"> & {
   difficulty: Difficulty;

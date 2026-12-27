@@ -1,15 +1,22 @@
+import {
+  clearRows,
+  COLUMNS,
+  createBoard,
+  placeBlocks,
+  ROWS,
+  type Board,
+} from "./board";
 import type { Difficulty } from "./difficulties";
 import { getLevel } from "./levels";
 import { ROTATIONS, type Offset, type PieceType } from "./pieces";
 import { getPoints } from "./scoring";
 
-export const COLUMNS = 10;
-export const ROWS = 20;
 const SPAWN_COLUMN = 4;
 
-export type Cell = PieceType | null;
-export type Board = readonly (readonly Cell[])[];
 export type GameStatus = "idle" | "playing" | "paused" | "over";
+
+export const isStarted = (status: GameStatus): boolean =>
+  status === "playing" || status === "paused";
 
 export type ActivePiece = {
   type: PieceType;
@@ -31,10 +38,6 @@ export type GameState = {
   difficulty: Difficulty;
   status: GameStatus;
 };
-
-const createRow = (): Cell[] => Array<Cell>(COLUMNS).fill(null);
-
-const createBoard = (): Board => Array.from({ length: ROWS }, createRow);
 
 const spawnPiece = (type: PieceType): ActivePiece => ({
   type,
@@ -67,23 +70,6 @@ const moveInsideWalls = (piece: ActivePiece): ActivePiece => {
     return { ...piece, col: piece.col - (right - COLUMNS + 1) };
   }
   return piece;
-};
-
-const mergePiece = (board: Board, piece: ActivePiece): Board => {
-  const merged = board.map((row) => [...row]);
-  getPieceCells(piece).forEach(([row, col]) => {
-    merged[row][col] = piece.type;
-  });
-  return merged;
-};
-
-const clearRows = (board: Board): { board: Board; cleared: number } => {
-  const remaining = board.filter((row) => row.some((cell) => cell === null));
-  const cleared = ROWS - remaining.length;
-  return {
-    board: [...Array.from({ length: cleared }, createRow), ...remaining],
-    cleared,
-  };
 };
 
 export const createGame = (): GameState => ({
@@ -144,7 +130,7 @@ const lockPiece = (
   following: PieceType,
   dropped = 0,
 ): GameState => {
-  const { board, cleared } = clearRows(mergePiece(state.board, piece));
+  const { board, cleared } = clearRows(placeBlocks(state.board, piece.type, getPieceCells(piece)));
   const spawned = spawnPiece(state.next ?? following);
   return {
     ...state,
@@ -219,4 +205,4 @@ export const holdPiece = (
 };
 
 export const getVisibleBoard = ({ board, piece }: GameState): Board =>
-  piece ? mergePiece(board, piece) : board;
+  piece ? placeBlocks(board, piece.type, getPieceCells(piece), true) : board;

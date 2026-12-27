@@ -1,0 +1,47 @@
+[data-skin="nes"] {
+  --edge: 4;
+  --field: black;
+  --ink: white;
+  --panel-line: 2px solid #b8f8f8;
+
+  .board__frame {
+    border-color: #b8f8f8;
+    outline: calc(var(--u) * 2) solid #3890a0;
+  }
+
+  [data-piece] {
+    border: solid black;
+    border-width: 0 calc(var(--u) * 2) calc(var(--u) * 2) 0;
+    background: linear-gradient(white, white) 0 0 / calc(var(--u) * 3) calc(var(--u) * 3) no-repeat,
+      linear-gradient(white, white) calc(var(--u) * 3) calc(var(--u) * 3) / calc(var(--u) * 5) calc(var(--u) * 3)
+        no-repeat,
+      linear-gradient(white, white) calc(var(--u) * 3) calc(var(--u) * 3) / calc(var(--u) * 3) calc(var(--u) * 5)
+        no-repeat,
+      var(--dark);
+  }
+
+  :is([data-piece="L"], [data-piece="Z"]) {
+    background-color: var(--light);
+  }
+
+  :is([data-piece="I"], [data-piece="O"], [data-piece="T"]) {
+    background: linear-gradient(white, white) 0 0 / calc(var(--u) * 3) calc(var(--u) * 3) no-repeat,
+      linear-gradient(white, white) center / calc(var(--u) * 12) calc(var(--u) * 12) no-repeat,
+      var(--dark);
+  }
+
+  &[data-step="0"] {
+    --dark: #0058f8;
+    --light: #3cbcfc;
+  }
+
+  &[data-step="1"] {
+    --dark: #00a800;
+    --light: #b8f818;
+  }
+
+  &[data-step="2"] {
+    --dark: #d800cc;
+    --light: #f878f8;
+  }
+}

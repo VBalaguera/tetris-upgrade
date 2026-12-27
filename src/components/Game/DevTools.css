@@ -64,7 +64,18 @@
   white-space: nowrap;
 }
 
+.dev-step span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 @media not all and (min-aspect-ratio: 1/1) {
+  .game .dev-toggle {
+    position: static;
+    grid-area: panels;
+    place-self: start center;
+  }
+
   .dev {
     grid-area: dev;
     gap: 6px;
@@ -76,7 +87,11 @@
   }
 
   .dev__line {
-    grid-template-columns: auto 1fr;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+
+  .game .dev__line > button {
+    padding: 0 6px;
   }
 
   .dev__line,
@@ -115,6 +130,11 @@
 
   .dev__line > * {
     flex: 1 1 92px;
+  }
+
+  .dev__line .dev-step--skin {
+    flex-basis: 100%;
+    order: -1;
   }
 }
 

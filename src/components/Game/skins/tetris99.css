@@ -1,0 +1,63 @@
+[data-skin="tetris99"] {
+  --edge: 4;
+  --field: #050505;
+  --ink: white;
+  --panel-line: 2px solid #40e8d0;
+
+  .board__frame {
+    border-color: #40e8d0;
+    box-shadow: 0 0 calc(var(--u) * 14) #1878c8;
+  }
+
+  .grid {
+    background: linear-gradient(rgb(255 255 255 / 0.1) 1px, transparent 1px) 0 0 /
+        var(--cell) var(--cell),
+      linear-gradient(90deg, rgb(255 255 255 / 0.1) 1px, transparent 1px) 0 0 /
+        var(--cell) var(--cell);
+  }
+
+  [data-piece] {
+    border: calc(var(--u) * 2) solid;
+    border-color: rgb(255 255 255 / 0.5) rgb(0 0 0 / 0.4) rgb(0 0 0 / 0.45)
+      rgb(255 255 255 / 0.25);
+    background: linear-gradient(
+        120deg,
+        rgb(255 255 255 / 0.4) 0 30%,
+        transparent 55%
+      ),
+      var(--fill);
+    filter: brightness(1.15);
+  }
+
+  .grid [data-piece]:not([data-active]) {
+    filter: brightness(0.8);
+  }
+
+  [data-piece="I"] {
+    --fill: #18c8f0;
+  }
+
+  [data-piece="J"] {
+    --fill: #1828d8;
+  }
+
+  [data-piece="L"] {
+    --fill: #f06818;
+  }
+
+  [data-piece="O"] {
+    --fill: #e8b010;
+  }
+
+  [data-piece="S"] {
+    --fill: #58d010;
+  }
+
+  [data-piece="T"] {
+    --fill: #9018d0;
+  }
+
+  [data-piece="Z"] {
+    --fill: #e01040;
+  }
+}

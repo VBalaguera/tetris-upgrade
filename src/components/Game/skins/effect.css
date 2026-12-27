@@ -1,0 +1,25 @@
+[data-skin="effect"] {
+  --edge: 2;
+  --field: radial-gradient(circle at 80% 20%, #0a2c50, #02060f 60%);
+  --ink: #58f0f8;
+  --panel-line: 2px solid #1898e8;
+
+  .board__frame {
+    border-color: #1898e8;
+    box-shadow: 0 0 calc(var(--u) * 18) #0858b8;
+  }
+
+  [data-piece] {
+    border: calc(var(--u) * 2) solid #58f0f8;
+    border-radius: calc(var(--u) * 5);
+    background: rgb(80 240 248 / 0.25);
+    box-shadow: 0 0 calc(var(--u) * 10) #38c8f0,
+      inset 0 0 calc(var(--u) * 6) #58f0f8;
+  }
+
+  .grid [data-piece]:not([data-active]) {
+    border-color: #0868d0;
+    background: rgb(8 72 168 / 0.35);
+    box-shadow: inset 0 0 calc(var(--u) * 5) #0898e8;
+  }
+}

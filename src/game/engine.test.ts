@@ -1,8 +1,7 @@
 import { describe, expect, it } from "vitest";
+import { COLUMNS, ROWS, type Cell } from "./board";
 import { DIFFICULTY_NAMES } from "./difficulties";
 import {
-  COLUMNS,
-  ROWS,
   createGame,
   getPieceCells,
   getVisibleBoard,
@@ -12,7 +11,6 @@ import {
   moveSideways,
   rotate,
   selectDifficulty,
-  type Cell,
   type GameState,
 } from "./engine";
 import {
@@ -43,7 +41,7 @@ const withCells = (
 ): GameState => {
   const board = state.board.map((row): Cell[] => [...row]);
   cells.forEach(([row, col]) => {
-    board[row][col] = "T";
+    board[row][col] = { type: "T", joins: [] };
   });
   return { ...state, board };
 };
@@ -196,9 +194,9 @@ describe("movement", () => {
     const state = withCells(start("O"), [[2, 3]]);
     const moved = moveSideways(state, -1);
     const locked = fall(moved);
-    expect(locked.board[0][3]).toBe("O");
-    expect(locked.board[1][3]).toBe("O");
-    expect(locked.board[2][3]).toBe("T");
+    expect(locked.board[0][3]?.type).toBe("O");
+    expect(locked.board[1][3]?.type).toBe("O");
+    expect(locked.board[2][3]?.type).toBe("T");
   });
 });
 
@@ -232,8 +230,8 @@ describe("rows and score", () => {
       ...rowExcept(19, [4, 5]),
     ]);
     const cleared = repeat(ready, 18, fall);
-    expect(cleared.board[18][0]).toBe("T");
-    expect(cleared.board[19][4]).toBe("O");
+    expect(cleared.board[18][0]?.type).toBe("T");
+    expect(cleared.board[19][4]?.type).toBe("O");
     expect(cleared.board.flat().filter(Boolean)).toHaveLength(3);
   });
 });
@@ -257,8 +255,8 @@ describe("game over", () => {
 describe("hard drop", () => {
   it("locks the piece at the bottom and brings the next one", () => {
     const dropped = hardDrop(start("O", "T"), "I");
-    expect(dropped.board[ROWS - 1][4]).toBe("O");
-    expect(dropped.board[ROWS - 2][5]).toBe("O");
+    expect(dropped.board[ROWS - 1][4]?.type).toBe("O");
+    expect(dropped.board[ROWS - 2][5]?.type).toBe("O");
     expect(dropped.board.flat().filter(Boolean)).toHaveLength(4);
     expect(dropped.piece).toMatchObject({ type: "T", rotation: 0, row: 0, col: 4 });
     expect(dropped.next).toBe("I");
@@ -350,5 +348,55 @@ describe("spawn count", () => {
     expect(moveSideways(state, 1).spawns).toBe(state.spawns);
     expect(hardDrop(state, "I").spawns).toBe(state.spawns + 1);
     expect(holdPiece(state, "I").spawns).toBe(state.spawns + 1);
+  });
+});
+
+describe("joins", () => {
+  const joinsAt = (state: GameState, row: number, col: number) =>
+    state.board[row][col]?.joins;
+
+  it("keep the outline of a locked piece", () => {
+    const dropped = hardDrop(start("O"), "O");
+    expect(joinsAt(dropped, ROWS - 2, 4)).toEqual(["e", "s"]);
+    expect(joinsAt(dropped, ROWS - 1, 5)).toEqual(["n", "w"]);
+  });
+
+  it("do not link two pieces of the same type", () => {
+    const stacked = hardDrop(hardDrop(start("O"), "O"), "O");
+    expect(joinsAt(stacked, ROWS - 3, 4)).toEqual(["n", "e"]);
+    expect(joinsAt(stacked, ROWS - 2, 4)).toEqual(["e", "s"]);
+  });
+
+  it("close the cut side when the row below is completed", () => {
+    const state = withCells(start("O"), rowExcept(ROWS - 1, [4, 5]));
+    const cleared = hardDrop(state, "O");
+    expect(cleared.rows).toBe(1);
+    expect(joinsAt(cleared, ROWS - 1, 4)).toEqual(["e"]);
+    expect(joinsAt(cleared, ROWS - 1, 5)).toEqual(["w"]);
+  });
+
+  it("close the cut side when the row above is completed", () => {
+    const state = withCells(start("O"), rowExcept(ROWS - 2, [4, 5]));
+    const cleared = hardDrop(state, "O");
+    expect(cleared.rows).toBe(1);
+    expect(joinsAt(cleared, ROWS - 1, 4)).toEqual(["e"]);
+  });
+
+  it("close the side of a locked piece covered at the end of the game", () => {
+    const locked = hardDrop(rotate(start("I", "O")), "O");
+    const board = createGame().board.map((row): Cell[] => [...row]);
+    board[1][5] = { type: "I", joins: ["s"] };
+    board[2][5] = { type: "I", joins: ["n", "s"] };
+    board[3][5] = { type: "I", joins: ["n"] };
+    const visible = getVisibleBoard({ ...locked, board });
+    expect(visible[2][5]?.joins).toEqual(["s"]);
+    expect(visible[3][5]?.joins).toEqual(["n"]);
+    expect(board[2][5]?.joins).toEqual(["n", "s"]);
+  });
+
+  it("mark only the falling piece as active", () => {
+    const visible = getVisibleBoard(hardDrop(start("O", "T"), "O"));
+    const active = visible.flat().filter((cell) => cell?.isActive);
+    expect(active.map((cell) => cell?.type)).toEqual(["T", "T", "T", "T"]);
   });
 });

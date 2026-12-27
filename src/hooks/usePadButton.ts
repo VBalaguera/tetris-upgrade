@@ -1,4 +1,6 @@
 import {
+  useCallback,
+  useEffect,
   useRef,
   useState,
   type KeyboardEvent,
@@ -24,11 +26,30 @@ const usePadButton = (control: Control) => {
     setIsPressed(releases.current.size > 0);
   };
 
+  const releaseAll = useCallback(() => {
+    releases.current.forEach((releaseSource) => releaseSource?.());
+    releases.current.clear();
+    setIsPressed(false);
+  }, []);
+
+  useEffect(() => {
+    window.addEventListener("blur", releaseAll);
+    document.addEventListener("visibilitychange", releaseAll);
+    return () => {
+      window.removeEventListener("blur", releaseAll);
+      document.removeEventListener("visibilitychange", releaseAll);
+      releaseAll();
+    };
+  }, [releaseAll]);
+
   const handlePointerDown = (event: PointerEvent<HTMLButtonElement>) => {
     if (event.button !== 0) return;
+    if (event.isPrimary) releaseAll();
     event.currentTarget.setPointerCapture(event.pointerId);
     press(event.pointerId);
   };
+
+  const handlePointerEnd = (event: PointerEvent) => release(event.pointerId);
 
   const handleKeyDown = (event: KeyboardEvent) => {
     if (event.key !== ENTER || hasModifier(event)) {
@@ -47,7 +68,9 @@ const usePadButton = (control: Control) => {
     isPressed,
     handlers: {
       onPointerDown: handlePointerDown,
-      onLostPointerCapture: (event: PointerEvent) => release(event.pointerId),
+      onPointerUp: handlePointerEnd,
+      onPointerCancel: handlePointerEnd,
+      onLostPointerCapture: handlePointerEnd,
       onMouseDown: (event: MouseEvent) => event.preventDefault(),
       onContextMenu: (event: MouseEvent) => event.preventDefault(),
       onKeyDown: handleKeyDown,

@@ -1,0 +1,75 @@
+[data-skin="newtetris"] {
+  --edge: 5;
+  --field: #0a070c;
+  --ink: #e8d880;
+  --panel-line: 2px solid #a8843c;
+
+  .board__frame {
+    border-color: #5a4424;
+    outline: calc(var(--u) * 2) solid #a8843c;
+  }
+
+  [data-piece] {
+    position: relative;
+  }
+
+  [data-piece]::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(rgb(255 255 255 / 0.3), rgb(255 255 255 / 0.1)),
+      var(--fill);
+    border: 0 solid var(--edge);
+  }
+
+  [data-piece]:not([data-joins~="n"])::before {
+    border-top-width: calc(var(--u) * 3);
+  }
+
+  [data-piece]:not([data-joins~="e"])::before {
+    border-right-width: calc(var(--u) * 3);
+  }
+
+  [data-piece]:not([data-joins~="s"])::before {
+    border-bottom-width: calc(var(--u) * 3);
+  }
+
+  [data-piece]:not([data-joins~="w"])::before {
+    border-left-width: calc(var(--u) * 3);
+  }
+
+  [data-piece="I"] {
+    --fill: #48a0e0;
+    --edge: #0878c8;
+  }
+
+  [data-piece="J"] {
+    --fill: #8860c8;
+    --edge: #6030a8;
+  }
+
+  [data-piece="L"] {
+    --fill: #d080c8;
+    --edge: #b040a0;
+  }
+
+  [data-piece="O"] {
+    --fill: #989898;
+    --edge: #707070;
+  }
+
+  [data-piece="S"] {
+    --fill: #68c880;
+    --edge: #10a030;
+  }
+
+  [data-piece="T"] {
+    --fill: #e8d880;
+    --edge: #b89810;
+  }
+
+  [data-piece="Z"] {
+    --fill: #c05858;
+    --edge: #a02028;
+  }
+}
