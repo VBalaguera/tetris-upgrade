@@ -14,7 +14,7 @@ import VersionSign from "./VersionSign";
 
 import.meta.glob("./skins/*.css", { eager: true });
 
-const DevTools = import.meta.env.DEV ? lazy(() => import("./DevTools")) : null;
+const DevTools = import.meta.env.DEV_TOOLS ? lazy(() => import("./DevTools")) : null;
 
 const Game = () => {
   const { game, debug, level, skin, actions, debugActions, controls } =
