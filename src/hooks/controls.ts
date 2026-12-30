@@ -65,5 +65,5 @@ export const createKeyBindings = (
   [DROP_KEY]: controls.drop,
   p: controls.start,
   r: actions.restart,
-  ...(import.meta.env.DEV && { q: () => debugActions.stepSkin(1) }),
+  ...(import.meta.env.DEV_TOOLS && { q: () => debugActions.stepSkin(1) }),
 });
